@@ -1,0 +1,37 @@
+{
+  "Clients": [
+    {
+      "id": "4517",
+      "name": "Mr John Doé",
+      "email": "guymangahouloumie@gmail.com",
+      "phone": "93100346",
+      "sex": "M",
+      "service": "lkhkhj",
+      "profession": "retraité",
+      "address": "Kara-SOS",
+      "registrationDate": "2026-01-25T19:55:56.853Z"
+    },
+    {
+      "id": "558e",
+      "name": "Mr John Doé",
+      "email": "guymangahouloumie@gmail.com",
+      "phone": "93100346",
+      "sex": "M",
+      "service": "",
+      "profession": "Etudiant",
+      "address": "Kara-SOS",
+      "registrationDate": "2026-01-25T20:04:44.666Z"
+    },
+    {
+      "id": "5e06",
+      "name": "Mr John Doé",
+      "email": "guymangahouloumie@gmail.com",
+      "phone": "93100346",
+      "sex": "M",
+      "service": "lkhkhj,kkj",
+      "profession": "Etudiant",
+      "address": "Kara-SOS",
+      "registrationDate": "2026-01-25T20:31:31.698Z"
+    }
+  ]
+}
