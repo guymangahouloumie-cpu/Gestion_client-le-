@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import axiosInstance from '../api/axios';
 import { Link } from 'react-router-dom';
 
 const ClientList = () => {
@@ -12,7 +12,7 @@ const ClientList = () => {
 
     const fetchClients = async () => {
         try {
-            const response = await axios.get('http://localhost:3000/clients');
+            const response = await axiosInstance.get('/clients');
             setClients(response.data);
         } 
         catch (err) {
@@ -24,7 +24,7 @@ const ClientList = () => {
     const deleteClient = async (id) => {
         if (window.confirm('Are you sure you want to delete this client?')) {
             try {
-                await axios.delete(`http://localhost:3000/clients/${id}`);
+                await axiosInstance.delete(`/clients/${id}`);
                 fetchClients();
             } catch (err) {
                 setError('Failed to delete client.');
@@ -34,7 +34,7 @@ const ClientList = () => {
     };
 
     const formatDate = (dateString) => {
-        return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        return new Date(dateString).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
     };
 
     return (
@@ -74,8 +74,10 @@ const ClientList = () => {
                             <td>{client.profession}</td>
                             <td>{formatDate(client.registrationDate)}</td>
                             <td>
-                                <Link to={`/modifier/${client.id}`} className="btn btn-sm btn-primary me-2">Modifier</Link>
-                                <button onClick={() => deleteClient(client.id)} className="btn btn-sm btn-danger">Supprimer</button>
+                                <div style={{ display: 'flex', gap: '8px' }}>
+                                    <Link to={`/modifier/${client.id}`} className="btn btn-sm btn-primary">Modifier</Link>
+                                    <button onClick={() => deleteClient(client.id)} className="btn btn-sm btn-danger">Supprimer</button>
+                                </div>
                             </td>
                         </tr>
                     ))}
